@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>چینما</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Abar;src:url("font/AbarLowFaNum-Medium.ttf") format("truetype");font-weight:100 500;font-display:swap}
+@font-face{font-family:Abar;src:url("font/AbarLowFaNum-SemiBold.ttf") format("truetype");font-weight:600 700;font-display:swap}
+@font-face{font-family:Abar;src:url("font/AbarLowFaNum-Black.ttf") format("truetype");font-weight:800 900;font-display:swap}
+:root{--gold:#ffd24a;--red:#b3122b;--deep:#2a0610;--ink:#fff6dc;--blue:#12307a;--cream:#f3e3b8;color-scheme:dark;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Abar,Vazirmatn,Tahoma,"Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--ink);
+background:radial-gradient(ellipse at 50% -10%,#7a1226 0,#3a0816 45%,#16030a 100%) fixed;min-height:100vh}
+button{font-family:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:14px;position:relative;z-index:1}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url("pattern1.png") 0 0/110px 105px repeat;opacity:.09;filter:brightness(0) saturate(100%) invert(86%) sepia(41%) saturate(1070%) hue-rotate(344deg) brightness(103%) contrast(101%)}
+.logo-wrap{margin:6px 0 10px;text-align:center;line-height:0}
+.logo-img{width:clamp(110px,26vw,170px);height:auto;aspect-ratio:1/1;filter:brightness(0) saturate(100%) invert(86%) sepia(41%) saturate(1070%) hue-rotate(344deg) brightness(103%) contrast(101%) drop-shadow(0 0 18px rgba(255,200,60,.45));color:var(--gold);font-size:clamp(44px,12vw,92px);font-weight:900;line-height:1.2}
+.logo-img.sm{width:72px}
+.goal{margin-top:6px}
+.cnt.goal button{width:auto;height:46px;border-radius:24px;padding:0 20px;font-size:18px}
+.lbl{text-align:center;font-weight:700;margin-top:6px}
+#setup .panel{max-width:620px;margin:0 auto;padding:14px}
+#setup .cnt{margin:8px 0 12px}
+#setup .cnt button{width:42px;height:42px;font-size:18px}
+#setup .cnt.goal button{width:auto;height:38px;padding:0 16px;font-size:16px}
+#setup .lbl{font-size:15px;margin-top:2px}
+#setup .names{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+#setup .names input{padding:8px;font-size:15px}
+#setup .big{margin-top:14px;padding:9px 34px;font-size:18px}
+.ic{width:1.1em;height:1.1em;vertical-align:-.2em;flex:none}
+.credits{text-align:center;margin:22px auto 8px;max-width:700px;line-height:2;font-size:15px;opacity:.9}
+.credits b{color:var(--gold)}
+.credits .thx{font-weight:900;font-size:17px;color:var(--gold)}
+.goalnote{font-size:15px;opacity:.85;margin-top:4px}
+.goalnote.last{color:var(--gold);opacity:1;font-weight:700}
+.hide{display:none!important}
+h1.logo{font-weight:900;font-size:clamp(44px,12vw,92px);margin:10px 0 0;text-align:center;color:var(--gold);
+text-shadow:0 4px 0 #8a5a00,0 0 30px rgba(255,200,60,.5);letter-spacing:2px}
+.sub{text-align:center;opacity:.8;margin-bottom:18px}
+.panel{background:rgba(0,0,0,.35);border:3px solid var(--gold);border-radius:14px;padding:18px;box-shadow:0 0 0 5px #5b0f1f,0 10px 30px #000a}
+.cnt{display:flex;gap:10px;justify-content:center;margin:10px 0 16px}
+.cnt button{width:52px;height:52px;border-radius:50%;border:3px solid var(--gold);background:#3a0816;font-size:22px;font-weight:700}
+.cnt button.on{background:var(--gold);color:#2a0610}
+.names{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.names input{padding:10px;border-radius:8px;border:2px solid #8a5a00;background:#1a0309;color:var(--ink);font:inherit;font-size:16px}
+.big{display:block;margin:18px auto 0;padding:12px 40px;font-size:20px;font-weight:900;background:linear-gradient(#ffe27a,#e0a000);color:#2a0610;border:0;border-radius:10px;box-shadow:0 5px 0 #8a5a00}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #8a5a00}
+.score{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.pl{flex:1 1 150px;max-width:200px;background:#1a0309;border:2px solid #6b2030;border-radius:10px;padding:8px;text-align:center}
+.pl.turn{border-color:var(--gold);box-shadow:0 0 14px var(--gold);background:#3a0816}
+.pl b{display:block;font-size:15px}
+.pl .pt{font-size:26px;font-weight:900;color:var(--gold)}
+.ll{display:flex;gap:4px;justify-content:center;font-size:18px}
+.ll span.x{opacity:.2;filter:grayscale(1)}
+.turnbar{text-align:center;margin:6px 0 12px;font-size:18px}
+.turnbar b{color:var(--gold)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bw{overflow-x:auto;padding-bottom:6px}
+.ch{background:#8a1226;border:2px solid #b8892b;border-radius:6px;box-shadow:inset 0 0 0 3px #8a1226,inset 0 0 0 4px #ffd24a77;padding:12px 4px;text-align:center;font-weight:900;font-size:clamp(13px,2.6vw,19px)}
+.cell{height:clamp(52px,10vw,76px);font-size:clamp(24px,5vw,38px);font-weight:900;color:var(--gold);background:#4a0c1a;border:2px solid #b8892b;border-radius:6px;box-shadow:inset 0 0 0 3px #4a0c1a,inset 0 0 0 4px #b8892b88;transition:transform .12s}
+.cell:hover:not(:disabled){background:#661428;transform:translateY(-2px)}
+.cell:disabled{background:#1a0309;border-color:#3a0816;transform:none;box-shadow:none;color:transparent;cursor:default}
+.modal{position:fixed;inset:0;background:rgba(10,0,4,.92);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:14px;z-index:5}
+.card{width:100%;max-width:760px;margin:auto}
+.qmeta{display:flex;justify-content:space-between;opacity:.85;margin-bottom:8px}
+.tbar{height:12px;background:#1a0309;border-radius:6px;overflow:hidden;border:2px solid #6b2030}
+.tbar i{display:block;height:100%;width:100%;background:var(--gold);transition:width 1s linear}
+.q{font-size:clamp(20px,4.5vw,30px);font-weight:700;text-align:center;margin:20px 0;line-height:1.8}
+.opts{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{position:relative;padding:14px 16px;font-size:18px;text-align:right;color:var(--ink);background:#3a0816;border:2px solid #b8892b;border-radius:12px;box-shadow:inset 0 0 0 3px #3a0816,inset 0 0 0 4px #b8892b66;min-height:56px;overflow:hidden;font-weight:700}
+.opt .k{color:var(--gold);margin-left:10px;display:inline-block}
+.opt.gone{visibility:hidden}
+.opt.ok{background:#14873a;border-color:#fff;color:#fff}
+.opt.ok .k,.opt.bad .k{color:#fff}
+.opt.bad{background:#a01020;border-color:#fff;color:#fff}
+.opt .bar{position:absolute;inset:auto 0 0 auto;height:6px;background:var(--gold);opacity:.9}
+.opt .pc{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gold)}
+.lls{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.lls button{padding:9px 14px;background:#3a0816;border:2px solid var(--gold);border-radius:20px;font-size:15px}
+.lls button:disabled{opacity:.3;cursor:default}
+.msg{min-height:30px;text-align:center;margin-top:12px;color:var(--gold);font-size:18px}
+.win{text-align:center}
+.win h2{font-size:42px;color:var(--gold);margin:6px 0}
+.rank{font-size:20px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="setup">
+  <h1 class="logo-wrap"><img class="logo-img" src="logo1.png" alt="چینما"></h1>
+  <div class="panel">
+    <div style="text-align:center;font-weight:700">تعداد بازیکن‌ها</div>
+    <div class="cnt" id="cnt"></div>
+    <div class="lbl">امتیاز هدف (اولین نفری که برسه برنده است)</div>
+    <div class="cnt goal" id="goal"></div>
+    <div class="names" id="names"></div>
+    <button class="big" onclick="start()">شروع بازی</button>
+  </div>
+</div>
+
+<div id="game" class="hide">
+  <h1 class="logo-wrap" style="margin:0 0 8px"><img class="logo-img sm" src="logo1.png" alt="چینما"></h1>
+  <div class="score" id="score"></div>
+  <div class="turnbar" id="turn"></div>
+  <div class="bw"><div class="board" id="board"></div></div>
+</div>
+
+<div id="end" class="hide win panel">
+  <h2><span id="trophy"></span> پایان بازی</h2>
+  <div id="rank"></div>
+  <button class="big" onclick="location.reload()">بازی دوباره</button>
+</div>
+<div id="credits" class="credits hide">
+  <div class="thx">با تشکر ویژه از</div>
+  <div><b>طراحان سوال:</b> حدیث کمالی آریا، بهار خدابخش، سروین قائمی، عسل صفریان، لین جلیلی‌نژاد</div>
+  <div><b>طراحان لوگو:</b> حدیث کمالی آریا، سروین قائمی</div>
+</div>
+</div>
+
+<div id="modal" class="modal hide"><div class="card panel">
+  <div class="qmeta"><span id="qcat"></span><span id="qpts"></span><span id="qt"></span></div>
+  <div class="tbar"><i id="tb"></i></div>
+  <div class="q" id="qtext"></div>
+  <div class="opts" id="opts"></div>
+  <div class="msg" id="msg"></div>
+  <div class="lls" id="lls"></div>
+  <button class="big hide" id="next" onclick="nextTurn()">ادامه</button>
+</div></div>
+
+<script>
+const CATS=[
+{n:"فرهنگ و آداب",q:[
+["کدام یک از اعداد زیر نماد بدشانسی است؟",["۴","۸","۶","۹"]],
+["کاربرد اولیه چاپستیک در چین چه بود؟",["پختن غذا","غذا خوردن","دفاع شخصی","فر کردن مو"]],
+["کدام یک از عمل‌های زیر در مراسم ختم برای ادای احترام به مردگان انجام می‌شود؟",["سوزاندن کاغذ (یا پول کاغذی)","پخش کردن گل","اجرای رقص","آواز سنتی"]],
+["کدام یک از این موارد از سنت‌های سال نو چینی نیست؟",["خوردن دامپلینگ برنج","ترقه‌بازی","شام سال نو","آویزان کردن دکور با تعداد زوج"]],
+["کدام گزینه درباره‌ی آداب مهمانی صحیح است؟",["چای نسبت به بقیه نوشیدنی‌ها کمتر مصرف می‌شود","میزبان صندلی وسط می‌نشیند تا بر تمام سفره نظارت داشته باشد","مهمان موظف است هدیه ببرد، ولی قیمت آن نباید مشخص باشد","کامل نخوردن غذا نشانه‌ی ناراضی بودن از آن است"]],
+["کدام یک از گزینه‌های زیر در فرهنگ سنتی چین درباره‌ی ختم اشتباه است؟",["خاکستر مرده رسماً به پدر و مادر شخص تحویل داده می‌شود","برای کودکان و نوزادان مراسم ختم برگزار نمی‌شود","مدت عزاداری تا سه سال طول می‌کشد","بالای در خانه‌ی عزادار پارچه‌ی سفید آویزان می‌کنند"]],
+["در یک نامزدی سنتی چه اتفاقی می‌تواند باعث بهم خوردن نامزدی شود؟",["دیدن همدیگر","بیکار بودن","پیوستن به ارتش","تغییر شهر محل زندگی"]]]},
+{n:"اطلاعات عمومی",q:[
+["کدام یک از شهرهای زیر تا به حال پایتخت چین نبوده؟",["شانگهای","نانجینگ","پکن","شی‌آن"]],
+["کدام یک از ارکان طب سنتی چینی نیست؟",["باد","فلز","آتش","آب"]],
+["کدام یک از اجزای سفره‌ی هفت‌سین از فرهنگ چینی وارد ایران شده است؟",["ماهی قرمز","سیب","آینه","سکه"]],
+["کدام یک از این لوازم روزمره‌ی ما توسط چین اختراع نشده؟",["ساعت","کاغذ","چتر","چرخ"]],
+["در طب سنتی چینی، نیروی حیات را چه می‌نامند؟",["qi","shi","shen","jin"]],
+["کدام یک از غذاهای زیر از قدیم در روز تولد مصرف می‌شود و نماد طول عمر است؟",["长寿面 (نودل)","米饭 (برنج)","烤肉 (گوشت کبابی)","烤鸭 (اردک کبابی)"]],
+["کدام یک از موارد زیر در ساخت دیوار چین استفاده نشده؟",["سیمان","برنج","لیمو","چوب"]],
+["مفهوم یین و یانگ در رژیم غذایی چینی با کدام مورد مطابقت دارد؟",["طبع گرم و سرد","شیرین و ترش","تازه و کهنه","نرم و سفت"]],
+["جشنواره‌ی فانوس در کدام روز سال نو برگزار می‌شود؟",["روز پانزدهم","روز اول","روز چهارم","روز دهم"]],
+["این ایده که جهان از دو انرژی متضاد اما مکمل تشکیل شده، در کدام مفهوم چینی محوریت دارد؟",["یین و یانگ","شیاتسو","فنگ‌شویی","جیائوزی"]],
+["پکن در کجای چین قرار دارد؟",["شمال","جنوب","غرب","شرق"]],
+["سال تأسیس جمهوری خلق چین کدام است؟",["۱۹۴۹","۱۹۲۹","۱۹۳۹","۱۹۵۹"]]]},
+{n:"رسانه و سرگرمی",q:[
+["کدام یک از عناوین زیر متعلق به یک استودیوی بازی‌سازی چینی نمی‌باشد؟",["Ghost of Yotei","Fallen Feathers: Wuchang","Where Winds Meet","Call of Duty Mobile"]],
+["کدام یک از عناوین زیر متعلق به یک استودیوی بازی‌سازی چینی می‌باشد؟",["Call of Duty Mobile","Valorant","Ghost of Yotei","Overwatch"]],
+["بازی Black Myth: Wukong اقتباسی از کدام اثر ادبیات چین است؟",["Journey to the West","The True Story of Ah Q","Water Margin","Dream of the Red Chamber"]],
+["عنوان Onmyoji متعلق به کدام کمپانی گیمینگ چین است؟",["NetEase Games","Mihoyo","Tencent","TiMi"]],
+["کدام یک از عناوین زیر متعلق به کمپانی چینی Mihoyo است؟",["Petit Planet","Identity V","Punishing Gray Raven","Tower of Fantasy"]],
+["شخصیت اساطیری 蛟龙 در کتب باستانی به شکل چه حیوانی به تصویر کشیده شده است؟",["اژدها","ماهی","پرنده","شیر"]],
+["طرح اژدهای پیچان در نقوش قدیمی چینی چه نام دارد؟",["盘龙, coiling dragon","蛟龙, flood dragon","神龙, thunder dragon","天龙, celestial dragon"]],
+["جانگ یی شینگ (张艺兴) در کدام سریال یا فیلم حضور ندارد؟",["Better Days (少年的你)","The Golden Eyes (黄金眼)","MuMu (不说话的爱)","Kung Fu Yoga (功夫瑜伽)"]],
+["سریال The Untamed (陈情令) ساخت چه سالی است؟",["2019","2021","2020","2018"]],
+["کدام بازیگر در سریال Hidden Love (偷偷藏不住) نقشی ایفا نکرده است؟",["Yang Zi (杨紫)","Chen Zheyuan (陈哲远)","Victor Ma (马伯骞)","Zhao Lusi (赵露思)"]],
+["کدام یک از گزینه‌های زیر نام کارگردانی چینی است؟",["Xie Tieli (谢铁骊)","Xiao Zhan (肖战)","Bai Lu (白鹿)","Bai Jingting (白敬亭)"]],
+["نام کاراکتری که Zhao Lusi (赵露思) در Hidden Love بازی کرده چیست؟",["Sang Zhi (桑稚)","Sang Yan (桑延)","Wen Yifan (温以凡)","Li Ping (黎萍)"]],
+["یکی از پرفروش‌ترین انیمیشن‌های چینی کدام است؟",["Ne Zha","White Snake","The Founder of Diabolism","Soul Land"]]]}
+];
+const R_=Math.max(...CATS.map(c=>c.q.length)),pv=r=>100*(Math.floor(r*5/R_)+1),ICONS={cut:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/>',phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1.2 1.2C7.8 18.5 7 19.8 7 21M14 14.7V17c0 .6.5 1 1.2 1.2 1 .3 1.8 1.6 1.8 2.8M18 2H6v7a6 6 0 0 0 12 0V2z"/>',medal:'<circle cx="12" cy="15" r="6"/><path d="M8.2 3 6 9.5M15.8 3 18 9.5M12 12v6"/>'},
+ic=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`,
+ICON={r:ic("cut"),f:ic("phone"),c:ic("users")},GOALS=[1500,2500,4000],L="الف ب ج د".split(" ");
+let goal=2500,last=false,n=3,P=[],cur=0,done=new Set(),cq=null,tm=null,sec=30,used=0,locked=false,rem=0;
+const $=id=>document.getElementById(id);
+const MUS=new Audio("music/menusong.mp3"),QM=new Audio("music/question.mp3");
+MUS.loop=true;MUS.volume=.5;QM.loop=true;QM.volume=.6;let inQ=false;
+function menuPlay(){if(!inQ&&MUS.paused)MUS.play().catch(()=>{})}
+menuPlay();["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,menuPlay));
+function beep(f,d=.15,t="square"){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.type=t;o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}}
+function drawSetup(){
+  $("cnt").innerHTML=[1,2,3,4,5].map(i=>`<button class="${i==n?'on':''}" onclick="n=${i};drawSetup()">${i}</button>`).join("");
+  $("goal").innerHTML=GOALS.map(g=>`<button class="${g==goal?'on':''}" onclick="goal=${g};drawSetup()">${g}</button>`).join("");
+  const old=[...document.querySelectorAll("#names input")].map(x=>x.value);
+  $("names").innerHTML=Array.from({length:n},(_,i)=>`<input value="${old[i]||''}" placeholder="نام بازیکن ${i+1}" maxlength="14">`).join("");
+}
+drawSetup();
+function start(){
+  P=[...document.querySelectorAll("#names input")].map((x,i)=>({name:x.value.trim()||"بازیکن "+(i+1),s:0,l:{r:1,f:1,c:1}}));
+  $("setup").classList.add("hide");$("game").classList.remove("hide");draw();beep(660,.2);
+}
+function draw(){
+  $("score").innerHTML=P.map((p,i)=>`<div class="pl ${i==cur?'turn':''}"><b>${p.name}</b><div class="pt">${p.s}</div><div class="ll">${Object.keys(ICON).map(k=>`<span class="${p.l[k]?'':'x'}">${ICON[k]}</span>`).join("")}</div></div>`).join("");
+  $("turn").innerHTML=`نوبت <b>${P[cur].name}</b> است؛ یک خانه انتخاب کن`+(last?`<div class="goalnote last">یک نفر به ${goal} امتیاز رسید؛ بازی بعد از پایان این دور تموم می‌شه</div>`:`<div class="goalnote">هدف: ${goal} امتیاز</div>`);
+  let h=CATS.map(c=>`<div class="ch">${c.n}</div>`).join("");
+  const R=Math.max(...CATS.map(c=>c.q.length));for(let r=0;r<R;r++)CATS.forEach((c,ci)=>{const k=ci+"-"+r,ok=c.q[r]&&!done.has(k);h+=`<button class="cell" ${ok?'':'disabled'} onclick="open_(${ci},${r})">${pv(r)}</button>`});
+  $("board").innerHTML=h;
+}
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function open_(ci,r){
+  const q=CATS[ci].q[r];done.add(ci+"-"+r);
+  const correct=q[1][0];
+  cq={text:q[0],opts:shuf(q[1]),correct,pts:pv(r)};cq.ci=cq.opts.indexOf(correct);
+  used=0;locked=false;sec=30;inQ=true;MUS.pause();QM.currentTime=0;QM.play().catch(()=>{});
+  $("qcat").textContent=CATS[ci].n;$("qpts").textContent=pv(r)+" امتیاز";$("qtext").textContent=q[0];$("msg").textContent="";
+  $("next").classList.add("hide");
+  $("opts").innerHTML=cq.opts.map((o,i)=>`<button class="opt" id="o${i}" onclick="pick(${i})"><span class="k">${L[i]}</span>${o}</button>`).join("");
+  drawLL();$("modal").classList.remove("hide");tick(true);
+  clearInterval(tm);tm=setInterval(tick,1000);
+}
+function drawLL(){
+  const p=P[cur],t={r:"حذف دو گزینه",f:"تماس با دوست",c:"کمک تماشاگران"};
+  $("lls").innerHTML=Object.keys(t).map(k=>`<button ${p.l[k]&&!locked?'':'disabled'} onclick="ll('${k}')">${ICON[k]} ${t[k]}</button>`).join("");
+}
+function tick(init){
+  if(!init)sec--;
+  $("qt").innerHTML=ic("clock")+" "+sec;$("tb").style.width=(sec/30*100)+"%";
+  if(sec<=5&&sec>0&&!init)beep(900,.08);
+  if(sec<=0){clearInterval(tm);finish(-1)}
+}
+function ll(k){
+  if(locked||!P[cur].l[k])return;P[cur].l[k]=0;used++;beep(520);
+  const alive=cq.opts.map((_,i)=>i).filter(i=>!$("o"+i).classList.contains("gone"));
+  if(k=="r"){shuf(alive.filter(i=>i!=cq.ci)).slice(0,2).forEach(i=>$("o"+i).classList.add("gone"))}
+  if(k=="f"||k=="c"){sec+=30;tick(true);$("msg").textContent=k=="f"?"۳۰ ثانیه‌ی اضافه! با دوستت تماس بگیر":"۳۰ ثانیه‌ی اضافه! از حاضران بپرس"}
+  drawLL();draw();
+}
+function pick(i){if(!locked)finish(i)}
+function finish(i){
+  locked=true;clearInterval(tm);QM.pause();drawLL();
+  const ok=i==cq.ci;
+  $("o"+cq.ci).classList.add("ok");if(i>=0&&!ok)$("o"+i).classList.add("bad");
+  if(ok){const g=used?Math.round(cq.pts/2):cq.pts;P[cur].s+=g;if(P[cur].s>=goal)last=true;$("msg").textContent=`درست بود! ${g} امتیاز`+(used?" (با کمک‌ها نصف)":"");beep(880,.3,"triangle")}
+  else{$("msg").textContent=i<0?"وقت تمام شد!":"اشتباه بود!";beep(150,.4,"sawtooth")}
+  $("next").classList.remove("hide");draw();
+}
+function nextTurn(){
+  $("modal").classList.add("hide");inQ=false;menuPlay();
+  const total=CATS.reduce((a,c)=>a+c.q.filter(Boolean).length,0);
+  if(done.size>=total||(last&&cur==P.length-1)){return endGame()}
+  cur=(cur+1)%P.length;draw();
+}
+function endGame(){
+  $("game").classList.add("hide");$("end").classList.remove("hide");$("credits").classList.remove("hide");
+  const r=P.slice().sort((a,b)=>b.s-a.s);
+  $("rank").innerHTML=r.map((p,i)=>`<div class="rank">${i<3?`<span style="color:${['#ffd24a','#cfd6e0','#cd7f32'][i]}">${ic("medal")}</span>`:i+1+"."} ${p.name} — <b style="color:var(--gold)">${p.s}</b></div>`).join("");
+  $("trophy").innerHTML=ic("trophy");beep(660,.2);setTimeout(()=>beep(880,.4),200);
+}
+</script>
+</body>
+</html>
